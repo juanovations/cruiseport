@@ -1,0 +1,55 @@
+{
+  "expo": {
+    "name": "Cruiseport",
+    "slug": "cruiseport",
+    "owner": "clubbooks-inc",
+    "version": "1.0.0",
+    "scheme": "cruiseport",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "bundleIdentifier": "com.clubbooks.cruiseport",
+      "supportsTablet": false,
+      "infoPlist": {
+        "NSCameraUsageDescription": "Cruiseport uses the camera so you can take your profile photo and record your 5-second dance video.",
+        "NSMicrophoneUsageDescription": "Cruiseport uses the microphone to record your voice greeting and the sound of your dance video.",
+        "NSPhotoLibraryUsageDescription": "Cruiseport lets you choose a profile photo and dance video from your library.",
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "package": "com.clubbooks.cruiseport",
+      "permissions": [
+        "CAMERA",
+        "RECORD_AUDIO"
+      ]
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Cruiseport lets you choose a profile photo and dance video from your library.",
+          "cameraPermission": "Cruiseport uses the camera so you can take your profile photo and record your 5-second dance video.",
+          "microphonePermission": "Cruiseport uses the microphone to record the sound of your dance video."
+        }
+      ],
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "Cruiseport uses the microphone to record your voice greeting."
+        }
+      ],
+      "expo-video",
+      "expo-asset"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "extra": {
+      "eas": {
+        "projectId": "7b749af8-7d58-4fcb-82fd-bbdd6f08ba32"
+      }
+    }
+  }
+}
