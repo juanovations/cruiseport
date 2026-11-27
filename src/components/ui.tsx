@@ -22,7 +22,7 @@ export function Logo({ size = 'big' }: { size?: 'big' | 'small' }) {
   const big = size === 'big';
   return (
     <View style={{ alignItems: 'center' }}>
-      <SvgXml xml={SHIPS_SVG} width={big ? 280 : 96} height={big ? 131 : 45} />
+      <SvgXml xml={SHIPS_SVG} width={big ? 280 : 96} height={big ? 131 : 45} opacity={big ? 0.55 : 0.4} />
       <Text style={[s.logo, { fontSize: big ? 44 : 20 }]}>Cruiseport</Text>
       {big && <Text style={s.tag}>{TAGLINE}</Text>}
       {big && <Text style={s.tag2}>{TAGLINE2}</Text>}
