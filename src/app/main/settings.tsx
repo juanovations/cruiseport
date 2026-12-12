@@ -54,7 +54,7 @@ export default function Settings() {
       </View>
       <Btn title="Done" busy={busy} onPress={save} />
       <Title>Contact &amp; FAQ</Title>
-      <Fine center={false}>How do cruises work? You’re paired with singles of the opposite sex. When at least 3 people vote and 60% or more choose Happiness, it’s a cruise and you can message each other.</Fine>
+      <Fine center={false}>How do cruises work? You’re paired with singles of the opposite sex. When at least 3 people vote and 60% or more choose Cruise em, it’s a cruise and you can message each other.</Fine>
       <Btn title="Email ClubBooks support" kind="ghost" onPress={() => Linking.openURL('mailto:juanovations@gmail.com?subject=Cruiseport%20help')} />
       <View style={{ flexDirection: 'row', gap: 10 }}>
         <View style={{ flex: 1 }}><Btn title="Log out" kind="ghost" onPress={logOut} /></View>

@@ -20,7 +20,7 @@ export async function sendCruise(me: string, woman: Profile, man: Profile) {
 
 export type TopCruise = { partner: Profile; yes: number; total: number };
 
-/** My couples the crowd cruised (3+ votes, 60%+ Happiness), best first, without people I blocked. */
+/** My couples the crowd cruised (3+ votes, 60%+ Cruise em), best first, without people I blocked. */
 export async function loadTopCruises(me: string): Promise<TopCruise[]> {
   const [t, b] = await Promise.all([
     supabase.rpc('couple_tallies'),

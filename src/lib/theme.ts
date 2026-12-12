@@ -18,5 +18,5 @@ export const C = {
 export const TAGLINE = 'Where couples get cruised.';
 export const TAGLINE2 = 'Honeymoon cruising, or just practicing.';
 
-// A couple is a "cruise" once 3+ people vote and 60%+ choose Happiness
+// A couple is a "cruise" once 3+ people vote and 60%+ choose Cruise em
 export const isCruise = (yes: number, total: number) => total >= 3 && yes / total >= 0.6;

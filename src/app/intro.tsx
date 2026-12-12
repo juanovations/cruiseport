@@ -11,7 +11,7 @@ export default function Intro() {
       <Logo />
       <Text style={{ textAlign: 'center', color: C.ink, fontSize: 15, lineHeight: 21 }}>
         Cruiseport takes your picture and cruises you with someone. Other people then vote on you and your cruisemate, as a couple.
-        You vote <Text style={{ fontWeight: '800' }}>Heartbreak</Text> or <Text style={{ fontWeight: '800' }}>Happiness</Text> on other cruiser couples,
+        You vote <Text style={{ fontWeight: '800' }}>Port em</Text> or <Text style={{ fontWeight: '800' }}>Cruise em</Text> on other cruiser couples,
         and receive the Top Cruiser that other people voted for you to start a conversation with.
       </Text>
       <View style={{ flexDirection: 'row', gap: 8 }}>

@@ -8,8 +8,8 @@ Published by **ClubBooks** · Expo project **@clubbooks-inc/cruiseport** · bund
   **real email verification** (6-digit code) → face photo (camera or library) → 5-second dance video
   (trimmed to 6 s and compressed on the phone) → **voice greeting with the real microphone** → profile
   (name, age, woman/man, city, about, job, education, interests, Instagram / Facebook / TikTok / Snapchat).
-- Main game: woman + man couple card (faces, dance videos, ▶ Voice), swipe right Happiness / left Heartbreak,
-  "X of Y agree", cruise at 3+ votes and 60%+ Happiness, couples suggested by others shown first.
+- Main game: woman + man couple card (faces, dance videos, ▶ Voice), swipe right Cruise em / left Port em,
+  "X of Y agree", cruise at 3+ votes and 60%+ Cruise em, couples suggested by others shown first.
 - Settings (filter icon): public profile, age range, contact & FAQ, log out, delete account.
 - Coming next: Top cruises + private chat, Make a cruise (Type in the Cruisemates / Dancing CruiseMates Game),
   edit profile, push notifications, welcome emails.

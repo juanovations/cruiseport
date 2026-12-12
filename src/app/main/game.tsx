@@ -15,7 +15,7 @@ type Tally = { yes: number; total: number };
 
 const fits = (a: Profile, b: Profile) => b.age >= a.min_age && b.age <= a.max_age;
 
-/** Wireframe 21: the main game. Vote Heartbreak (left) or Happiness (right) on a woman + man couple. */
+/** Wireframe 21: the main game. Vote Port em (left) or Cruise em (right) on a woman + man couple. */
 export default function Game() {
   const { session, profile } = useSession();
   const me = session?.user.id;
@@ -115,15 +115,15 @@ export default function Game() {
               <DancePreview key={'w' + pair.w.id} uri={mediaUrl('videos', pair.w.video_path)} woman style={st.tile} />
               <DancePreview key={'m' + pair.m.id} uri={mediaUrl('videos', pair.m.video_path)} style={st.tile} />
             </View>
-            <Animated.Text style={[st.stamp, { color: C.magenta, borderColor: C.magenta, opacity: yesO }]}>HAPPINESS</Animated.Text>
-            <Animated.Text style={[st.stamp, { color: '#555', borderColor: '#555', opacity: noO }]}>HEARTBREAK</Animated.Text>
+            <Animated.Text style={[st.stamp, { color: C.magenta, borderColor: C.magenta, opacity: yesO }]}>CRUISE EM</Animated.Text>
+            <Animated.Text style={[st.stamp, { color: '#555', borderColor: '#555', opacity: noO }]}>PORT EM</Animated.Text>
           </Animated.View>
         )}
       </View>
       {pair && <Text style={st.ask}>Should {pair.w.name} and {pair.m.name} date?</Text>}
       <View style={st.choices}>
-        <Pressable accessibilityLabel="Heartbreak" onPress={() => vote(-1)} style={st.choice}><Text style={{ fontSize: 30 }}>💔</Text><Text style={st.cl}>← Heartbreak</Text></Pressable>
-        <Pressable accessibilityLabel="Happiness" onPress={() => vote(1)} style={st.choice}><Text style={{ fontSize: 30 }}>💗</Text><Text style={st.cl}>Happiness →</Text></Pressable>
+        <Pressable accessibilityLabel="Port em" onPress={() => vote(-1)} style={st.choice}><Text style={{ fontSize: 30 }}>💔</Text><Text style={st.cl}>← Port em</Text></Pressable>
+        <Pressable accessibilityLabel="Cruise em" onPress={() => vote(1)} style={st.choice}><Text style={{ fontSize: 30 }}>💗</Text><Text style={st.cl}>Cruise em →</Text></Pressable>
       </View>
     </SafeAreaView>
   );

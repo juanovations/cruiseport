@@ -40,7 +40,7 @@ export default function ChatsTab() {
       {loading ? <ActivityIndicator color={C.magenta} /> : !list.length ? (
         <View style={st.empty}>
           <Text style={{ fontSize: 18, fontWeight: '800', color: C.ink, textAlign: 'center' }}>No cruises yet</Text>
-          <Fine>When at least 3 people vote on you and someone, and 60% or more choose Happiness, they show up here and you can start talking.</Fine>
+          <Fine>When at least 3 people vote on you and someone, and 60% or more choose Cruise em, they show up here and you can start talking.</Fine>
         </View>
       ) : list.map(({ partner: p, yes, total }) => {
         const photo = mediaUrl('photos', p.photo_path);
