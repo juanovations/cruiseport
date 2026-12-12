@@ -41,7 +41,7 @@ export default function Settings() {
   ]);
 
   return (
-    <Screen>
+    <Screen tabbed>
       <Title>Settings</Title>
       <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
         <Text style={{ fontWeight: '700', color: C.ink }}>Public profile</Text>

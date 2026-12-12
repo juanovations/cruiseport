@@ -94,7 +94,7 @@ export default function Game() {
   const noO = pos.x.interpolate({ inputRange: [-110, 0], outputRange: [1, 0], extrapolate: 'clamp' });
 
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: C.bg }}>
+    <SafeAreaView style={{ flex: 1, backgroundColor: C.bg }} edges={['top']}>
       <View style={st.bar}>
         <Pressable accessibilityLabel="Filters and settings" onPress={() => router.push('/main/settings')} style={st.icon}><Text style={{ fontSize: 22 }}>⚲</Text></Pressable>
         <Logo size="small" />

@@ -6,9 +6,9 @@ import { SvgXml } from 'react-native-svg';
 import { C, TAGLINE, TAGLINE2 } from '../lib/theme';
 import { SHIPS_SVG } from './shipsSvg';
 
-export function Screen({ children, scroll = true, style }: { children: ReactNode; scroll?: boolean; style?: ViewStyle }) {
+export function Screen({ children, scroll = true, style, tabbed }: { children: ReactNode; scroll?: boolean; style?: ViewStyle; tabbed?: boolean }) {
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: C.bg }} edges={['top', 'bottom']}>
+    <SafeAreaView style={{ flex: 1, backgroundColor: C.bg }} edges={tabbed ? ['top'] : ['top', 'bottom']}>
       {scroll ? (
         <ScrollView contentContainerStyle={[{ padding: 20, gap: 14, flexGrow: 1 }, style]} keyboardShouldPersistTaps="handled">{children}</ScrollView>
       ) : (
