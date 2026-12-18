@@ -27,3 +27,14 @@ Published by **ClubBooks** · Expo project **@clubbooks-inc/cruiseport** · bund
 - `npx eas-cli build --platform ios --profile simulator` – iPhone simulator, no Apple account needed.
 - `npx eas-cli build --platform ios --profile production` then `npx eas-cli submit -p ios` – TestFlight / App Store
   (first run asks you to sign in with the ClubBooks Apple Developer account).
+
+## Apple Watch app (`targets/watch`)
+
+A SwiftUI watchOS app that ships inside the iPhone app (via `@bacons/apple-targets`). Swipe up/down between:
+
+- **Cruises**: vote Port em / Cruise em on couples; play each person's voice greeting on the watch speaker.
+- **Dancing Cruises**: pick a woman and a man, watch their dance videos, then "Cruise us up!".
+- **Chats**: Top Cruises; send text (dictation, Scribble or keyboard) and **voice messages** recorded with the watch microphone and played on the watch speaker.
+
+Sign in on the watch with the same email code as the iPhone app. Before using voice messages, run
+`supabase/watch-voice-messages.sql` once in the Supabase SQL Editor.
