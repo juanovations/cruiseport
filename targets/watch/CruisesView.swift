@@ -149,6 +149,6 @@ struct CruisesView: View {
             if !isCruise(yes: before.yes, total: before.total) && isCruise(yes: now.yes, total: now.total) { text += " — it’s a cruise!" }
         }
         toastText = text
-        withAnimation { queue.removeFirst() }
+        withAnimation { _ = queue.removeFirst() }
     }
 }
