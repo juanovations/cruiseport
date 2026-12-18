@@ -7,6 +7,7 @@ struct ChatsView: View {
     @State private var cruises: [TopCruise] = []
     @State private var loading = true
     @State private var error: String?
+    @State private var confirmSignOut = false
 
     var body: some View {
         Group {
@@ -41,10 +42,12 @@ struct ChatsView: View {
         .navigationDestination(for: Profile.self) { ChatView(partner: $0) }
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
-                Menu {
-                    Button("Sign out", role: .destructive) { api.signOut() }
-                } label: { Image(systemName: "ellipsis") }
+                Button { confirmSignOut = true } label: { Image(systemName: "person.crop.circle") }
+                    .accessibilityLabel("Account")
             }
+        }
+        .confirmationDialog("Sign out of Cruiseport on this watch?", isPresented: $confirmSignOut) {
+            Button("Sign out", role: .destructive) { api.signOut() }
         }
         .task { await load() }
         .refreshable { await load() }
