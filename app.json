@@ -41,7 +41,8 @@
         }
       ],
       "expo-video",
-      "expo-asset"
+      "expo-asset",
+      "@bacons/apple-targets"
     ],
     "experiments": {
       "typedRoutes": true

@@ -48,11 +48,11 @@ struct APIError: LocalizedError {
 // MARK: - Session storage (Keychain, so the sign-in survives restarts)
 
 enum Keychain {
-    private static let base: [String: Any] = [
+    private static var base: [String: Any] { [
         kSecClass as String: kSecClassGenericPassword,
         kSecAttrService as String: "com.clubbooks.cruiseport.watch",
         kSecAttrAccount as String: "supabase-session",
-    ]
+    ] }
 
     static func save(_ session: AuthSession?) {
         SecItemDelete(base as CFDictionary)
