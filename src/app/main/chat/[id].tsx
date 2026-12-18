@@ -1,3 +1,4 @@
+import { AudioPlayer, createAudioPlayer } from 'expo-audio';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Alert, FlatList, KeyboardAvoidingView, Platform, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
@@ -6,7 +7,17 @@ import { useSession } from '../../../lib/session';
 import { Profile, supabase } from '../../../lib/supabase';
 import { C } from '../../../lib/theme';
 
-type Msg = { id: number; sender: string; recipient: string; body: string; created_at: string };
+type Msg = { id: number; sender: string; recipient: string; body: string; created_at: string; voice_path?: string | null };
+
+/** Voice messages (recorded on Apple Watch) live in the private "voicemsgs" bucket. */
+let voicePlayer: AudioPlayer | null = null;
+async function playVoice(path: string) {
+  const { data, error } = await supabase.storage.from('voicemsgs').createSignedUrl(path, 600);
+  if (error || !data) { Alert.alert('Couldn’t play that voice message.'); return; }
+  voicePlayer?.remove();
+  voicePlayer = createAudioPlayer({ uri: data.signedUrl });
+  voicePlayer.play();
+}
 
 /** One private chat with a Top Cruise. Only couples the crowd cruised can message each other. */
 export default function Chat() {
@@ -91,6 +102,14 @@ export default function Chat() {
           ListEmptyComponent={<Text style={{ textAlign: 'center', color: C.soft }}>The crowd cruised you two. Say hi!</Text>}
           renderItem={({ item }) => {
             const mine = item.sender === me;
+            if (item.voice_path) {
+              const path = item.voice_path;
+              return (
+                <Pressable accessibilityRole="button" accessibilityLabel="Play voice message" onPress={() => playVoice(path)} style={[st.msg, mine ? st.mine : st.theirs]}>
+                  <Text style={{ color: mine ? '#fff' : C.ink, fontWeight: '700' }}>▶ {item.body.replace(/^🎤\s*/, '')}</Text>
+                </Pressable>
+              );
+            }
             return <Text style={[st.msg, mine ? st.mine : st.theirs]}>{item.body}</Text>;
           }}
         />
